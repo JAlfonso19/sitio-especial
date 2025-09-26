@@ -1,0 +1,424 @@
+/* Estilos de la página principal */
+body {
+    background-color: #e6e6fa; /* Lila pastel */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    position: relative; /* Importante para posicionar la figura abstracta */
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg); /* Ligeramente rotado para asimetría */
+    width: 650px; /* Un poco más grande para el efecto */
+    height: 650px; /* Un poco más grande para el efecto */
+    opacity: 0.1;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%238a2be2' d='M49.9,88.4c-5.8-6.1-11.7-12-17.5-18c-16.3-16.8-26.1-29.6-26.1-42.9c0-12.2,9.9-22,22-22c7.7,0,15.8,4.6,20.4,11.5c4.6-6.9,12.7-11.5,20.4-11.5c12.2,0,22,9.9,22,22c0,13.3-9.8,26.1-26.1,42.9c-5.8,6-11.7,11.9-17.5,18C52.8,88.4,51.3,88.4,49.9,88.4z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+h1 {
+    color: #8a2be2; /* Morado */
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #8a2be2; /* Morado */
+    font-size: 1.5em;
+    font-weight: normal;
+}
+
+.buttons-container {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    gap: 20px;
+}
+
+.icon-button {
+    background-color: #8a2be2; /* Morado */
+    color: white;
+    border: none;
+    border-radius: 15px; /* Bordes circulares */
+    padding: 15px 30px;
+    cursor: pointer;
+    font-size: 2em;
+    transition: transform 0.2s ease-in-out;
+}
+
+.icon-button:hover {
+    transform: scale(1.1);
+}
+
+/* Estilos para la página de la galería */
+.gallery-page {
+    background-color: #e6e6fa;
+    justify-content: flex-start;
+    padding-top: 50px;
+}
+
+.gallery-page h1 {
+    margin-bottom: 40px;
+}
+
+.gallery-container {
+    columns: 4;
+    column-gap: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.gallery-item img, .gallery-item video {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover, .gallery-item video:hover {
+    transform: scale(1.05);
+}
+
+.caption {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #8a2be2;
+    font-weight: 500;
+}
+
+.back-button {
+    background-color: #8a2be2;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #6a1ba3;
+}
+
+.video-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 50px;
+    width: 100%;
+}
+
+.video-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: #8a2be2;
+    margin-bottom: 20px;
+}
+
+.video-section .gallery-item {
+    width: 60%;
+    max-width: 600px;
+}
+
+/* Estilos para la página del sonido */
+.sonido-page {
+    background-color: #e6e6fa;
+    justify-content: flex-start;
+    padding-top: 50px;
+}
+
+.sonido-page h1 {
+    margin-bottom: 30px;
+}
+
+.playlist-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    text-align: center;
+}
+
+.section-title {
+    color: #8a2be2;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.songs-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.song-item {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.song-item img {
+    width: 180px; /* Tamaño de imagen más grande */
+    height: 180px; /* Tamaño de imagen más grande */
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    width: 100%;
+}
+
+.song-info h3 {
+    font-size: 1.8em;
+    color: #8a2be2;
+    margin-bottom: 5px;
+}
+
+.song-info h4 {
+    font-size: 1.2em;
+    color: #8a2be2;
+    opacity: 0.8;
+    margin: 0 0 5px 0;
+}
+
+.timestamp {
+    font-size: 0.9em;
+    color: #8a2be2;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+.song-info blockquote {
+    font-size: 1em;
+    font-style: italic;
+    color: #5d3fd3;
+    margin: 0;
+    border-right: 3px solid #8a2be2;
+    padding-right: 10px;
+    border-left: none;
+    max-width: 420px; /* Ancho más grande para evitar saltos */
+    text-align: right;
+}
+
+/* Estilos para la página de sentir (carta) */
+.sentir-page {
+    background-color: #e6e6fa;
+    justify-content: flex-start;
+    padding-top: 50px;
+}
+
+.sentir-page h1 {
+    margin-bottom: 30px;
+}
+
+.letter-container {
+    background-color: #f4f0e6; /* Color de papel antiguo */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.letter-container p {
+    font-family: 'Fuzzy Bubbles', cursive; /* Fuente de la carta */
+    color: #5d3fd3;
+    font-size: 1.3em;
+    line-height: 1.6;
+}
+
+/* Estilos para la página del cuestionario */
+.quiz-page {
+    background-color: #e6e6fa;
+    justify-content: flex-start;
+    padding-top: 50px;
+}
+
+.quiz-page h1 {
+    margin-bottom: 30px;
+}
+
+.quiz-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.question-item {
+    margin-bottom: 30px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f0f0f8;
+}
+
+.question-item h3 {
+    font-size: 1.5em;
+    color: #8a2be2;
+    margin-bottom: 10px;
+}
+
+/* Estilos para los campos de respuesta del cuestionario */
+.question-item input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: 'Montserrat', sans-serif;
+    color: #5d3fd3;
+    transition: border-color 0.3s ease;
+}
+
+.question-item input:focus {
+    border-color: #8a2be2;
+    outline: none;
+}
+
+/* Estilos para la funcionalidad del cuestionario */
+.quiz-container #save-button {
+    background-color: #8a2be2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.quiz-container #save-button:hover {
+    background-color: #6a1ba3;
+}
+
+#saved-answers-container {
+    margin-top: 40px;
+    display: none;
+}
+
+#saved-answers-container h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #8a2be2;
+}
+
+.saved-answer-item {
+    text-align: left;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.saved-answer-item p {
+    color: #5d3fd3;
+    font-size: 1.1em;
+    margin: 5px 0;
+}
+
+/* --- Media Queries para celulares (máximo 768px de ancho) --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 1.2em;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+        bottom: 20px;
+        gap: 15px;
+    }
+
+    .icon-button {
+        padding: 12px 25px;
+        font-size: 1.5em;
+    }
+    
+    .gallery-container {
+        columns: 2; /* Cambiamos a 2 columnas para que las fotos sean más grandes */
+        column-gap: 10px;
+    }
+
+    .song-item {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .song-info {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .song-info blockquote {
+        text-align: center;
+        border-right: none;
+        border-left: 3px solid #8a2be2; /* Para que la cita se vea bien en celular */
+        padding-left: 10px;
+    }
+
+    .letter-container {
+        padding: 20px;
+    }
+
+    .quiz-container {
+        padding: 15px;
+    }
+}

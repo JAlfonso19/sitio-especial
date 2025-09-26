@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Cuestionario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+    <h1>¿Qué tanto nos conocemos?</h1>
+
+    <div class="quiz-container">
+        <div class="question-item">
+            <h3>¿En dónde fue nuestra primer salida?</h3>
+            <input type="text" id="q1" placeholder="Acuérdate amor :b">
+        </div>
+
+        <div class="question-item">
+            <h3>¿Quién fué el que dió el primer paso?</h3>
+            <input type="text" id="q2" placeholder="Ambos sabemos la respuesta muejeje">
+        </div>
+
+        <div class="question-item">
+            <h3>¿Quién de los dos dijo primero "Te amo"?</h3>
+            <input type="text" id="q3" placeholder="La verdad no recuerdo quién de los dos ;c">
+        </div>
+
+        <div class="question-item">
+            <h3>¿Cuál fue la canción que te dediqué primero?</h3>
+            <input type="text" id="q4" placeholder="Pon la que tú creas, porque realmente todas te las dediqué">
+        </div>
+
+        <div class="question-item">
+            <h3>¿Si fueramos un animal, cúal seriamos?</h3>
+            <input type="text" id="q5" placeholder="Es nuestro animal favorito">
+        </div>
+
+        <div class="question-item">
+            <h3>¿Cuáles paises debemos visitar antes de tener hijos?</h3>
+            <input type="text" id="q6" placeholder="A través del mundo entero">
+        </div>
+
+        <button id="save-button">Guardar Respuestas</button>
+    </div>
+
+    <div id="saved-answers-container" class="quiz-container" style="display: none;">
+        <h2>Nuestras respuestas</h2>
+        <div id="saved-answers"></div>
+    </div>
+
+    <a href="index.html" class="back-button">Volver</a>
+
+    <script>
+        const questions = [
+            "¿En dónde fue nuestra primer salida?",
+            "¿Quién fué el que dió el primer paso?",
+            "¿Quién de los dos dijo primero 'Te amo'?",
+            "¿Cuál fue la canción que te dediqué primero?",
+            "¿Si fueramos un animal, cúal seriamos?",
+            "¿Cuáles paises debemos visitar antes de tener hijos?"
+        ];
+
+        const saveButton = document.getElementById('save-button');
+        const savedAnswersContainer = document.getElementById('saved-answers-container');
+        const savedAnswersDiv = document.getElementById('saved-answers');
+
+        function saveAnswers() {
+            const answers = {};
+            for (let i = 1; i <= 6; i++) {
+                const input = document.getElementById(`q${i}`);
+                if (input) {
+                    answers[`q${i}`] = input.value;
+                }
+            }
+            localStorage.setItem('quizAnswers', JSON.stringify(answers));
+            displayAnswers(answers);
+        }
+
+        function displayAnswers(answers) {
+            let htmlContent = '';
+            for (let i = 0; i < questions.length; i++) {
+                const answer = answers[`q${i + 1}`];
+                if (answer) {
+                    htmlContent += `<div class="saved-answer-item">
+                        <p><strong>${questions[i]}</strong></p>
+                        <p>${answer}</p>
+                    </div>`;
+                }
+            }
+            savedAnswersDiv.innerHTML = htmlContent;
+            savedAnswersContainer.style.display = 'block';
+        }
+
+        // Cargar respuestas guardadas al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedAnswers = localStorage.getItem('quizAnswers');
+            if (savedAnswers) {
+                displayAnswers(JSON.parse(savedAnswers));
+            }
+        });
+
+        saveButton.addEventListener('click', saveAnswers);
+    </script>
+</body>
+</html>
